@@ -19,7 +19,7 @@ maintainer  = "ForgeHub Project"
 ".ipynb" = { handler = "ipynb", build = "b836ba6" }
 ".obj"  = { handler = "obj", build = "b836ba6" }
 ".stl"  = { handler = "stl", build = "b836ba6" }
-".ply"  = { handler = "ply", build = "b836ba6" }
+".ply"  = { handler = "ply", build = "c5de69f" }
 ".3mf"  = { handler = "3mf", build = "b836ba6" }
 ".off"  = { handler = "off", build = "b836ba6" }
 ".dae"  = { handler = "dae", build = "b836ba6" }
