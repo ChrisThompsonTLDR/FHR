@@ -36,7 +36,7 @@ maintainer  = "ForgeHub Project"
 ".dxf"  = { handler = "dxf", build = "c5de69f" }
 ".svg"  = { handler = "svg", build = "b836ba6" }
 ".wav"  = { handler = "wav", build = "b836ba6" }
-".geojson" = { handler = "geojson", build = "b836ba6" }
+".geojson" = { handler = "geojson", build = "c5de69f" }
 ".png"  = { handler = "png", build = "c5de69f" }
 ".jpg"  = { handler = "jpeg", build = "c5de69f" }
 ".jpeg" = { handler = "jpeg", build = "c5de69f" }
