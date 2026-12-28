@@ -31,7 +31,7 @@ maintainer  = "ForgeHub Project"
 ".usdz" = { handler = "usd", build = "c5de69f" }
 ".3ds"  = { handler = "3ds", build = "c5de69f" }
 ".blend"  = { handler = "blend", build = "c5de69f" }
-".amf"  = { handler = "amf", build = "b836ba6" }
+".amf"  = { handler = "amf", build = "c5de69f" }
 ".wrl"  = { handler = "vrml", build = "c5de69f" }
 ".dxf"  = { handler = "dxf", build = "b836ba6" }
 ".svg"  = { handler = "svg", build = "b836ba6" }
