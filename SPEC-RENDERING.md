@@ -313,12 +313,15 @@ viewers become the first two published bundles. Sandboxing for community
 
 ```
 forge diff --web [<base>..<head>] [--] <file>
+forge show --web <rev> [--] <file>
 ```
 
 Revisions come before the path, as in git, and `--` marks what follows as a
 path: it lets a path start with `-`, and lets forge read a path the working
-tree doesn't have. With no range, forge compares the working tree against
-`HEAD`. `--web` takes exactly one path.
+tree doesn't have. With no range, `forge diff` compares the working tree
+against `HEAD`. `forge show` compares one commit with its first parent, and
+a repository's first commit with nothing, so every file in it reads as new
+(forge 1.1 and later). `--web` takes exactly one path.
 
 1. Resolves the handler + renderer for the file (per-repo scope via
    `.forge/formats`, pinned build via `.forge/handlers`).
@@ -368,8 +371,8 @@ Invariants:
   copyable `forge diff --web <base>..<head> -- <file>` command (§3b; deep
   link protocol optional, later). A renamed file is compared at its new
   path, where it reads as a new file. A file in a repository's first commit
-  has no base revision to name, so the hand-off says so rather than offer a
-  command for a different diff.
+  has no base revision to name, so it gets `forge show --web <sha> -- <file>`
+  instead.
 - **Sticky preference.** The chosen mode persists per format (and optionally
   per repo/device); a global "prefer client-side rendering" lives in user
   settings. Toggle usage is itself a signal of where Tier S is too slow.
