@@ -312,8 +312,16 @@ viewers become the first two published bundles. Sandboxing for community
 ### 3b. forge local web UI — `forge diff --web`
 
 ```
-forge diff <file> [<base>..<head>] --web
+forge diff --web [<base>..<head>] [--] <file>
+forge show --web <rev> [--] <file>
 ```
+
+Revisions come before the path, as in git, and `--` marks what follows as a
+path: it lets a path start with `-`, and lets forge read a path the working
+tree doesn't have. With no range, `forge diff` compares the working tree
+against `HEAD`. `forge show` compares one commit with its first parent, and
+a repository's first commit with nothing, so every file in it reads as new
+(forge 1.1 and later). `--web` takes exactly one path.
 
 1. Resolves the handler + renderer for the file (per-repo scope via
    `.forge/formats`, pinned build via `.forge/handlers`).
@@ -360,11 +368,14 @@ Invariants:
 - **Honest costs.** The Tier-B option displays the download it implies
   ("Render in browser — downloads 2 × 84 MB"); it is hidden entirely when
   capability detection fails. Tier L is offered as **"Open in forge"** — a
-  copyable `forge diff --web <base>..<head> -- <file>` command (deep link
-  protocol optional, later). forge 1.2 and later also take `--embed <page>`:
-  the command the panel gives carries the ForgeHub page's address, and forge
-  shows the finished diff on that page (an iframe of forge's loopback page,
-  whose address rides in the URL fragment, so the server never sees forge's
+  copyable `forge diff --web <base>..<head> -- <file>` command (§3b; deep
+  link protocol optional, later). A renamed file is compared at its new
+  path, where it reads as a new file. A file in a repository's first commit
+  has no base revision to name, so it gets `forge show --web <sha> -- <file>`
+  instead. forge 1.2 and later also take `--embed <page>`: the command the
+  panel gives carries the ForgeHub page's address, and forge shows the
+  finished diff on that page (an iframe of forge's loopback page, whose
+  address rides in the URL fragment, so the server never sees forge's
   one-time token — §6).
 - **Sticky preference.** The chosen mode persists per format (and optionally
   per repo/device); a global "prefer client-side rendering" lives in user
@@ -542,7 +553,9 @@ lets ForgeHub deliver value while it is designed.
    times its two files in memory and diffs a 100 MB pair in ~2-5 s, inside the
    browser's 15 s timeout. The server's own limit is separate and lower (32 MiB
    by default, `FORGEHUB_HANDLER_MAX_BYTES`); above Tier B's, Tier L
-   (`forge diff --web`) has none.
+   (`forge diff --web`) has none. Both are per handler since the manifest's
+   `[limits]` (SPEC.md §4, #74): a handler given less than glTF's 32 MiB gets
+   proportionally less in the browser too, and none gets more than 100 MiB.
 4. Deep-link protocol (`forge://…`) vs. copyable command for "Open in forge"
    (proposal: copyable command first; protocol handlers are per-OS pain).
 5. ~~Does ForgeHub server ever adopt the WASM builds itself (ForgeHub#59

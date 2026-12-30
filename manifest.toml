@@ -13,39 +13,39 @@ maintainer  = "ForgeHub Project"
 # whether a re-download is needed.
 
 [formats]
-".gltf" = { handler = "gltf-scene", build = "b836ba6" }
-".glb"  = { handler = "gltf-scene", build = "b836ba6" }
-".csv"  = { handler = "csv", build = "b836ba6" }
-".ipynb" = { handler = "ipynb", build = "b836ba6" }
-".obj"  = { handler = "obj", build = "b836ba6" }
-".stl"  = { handler = "stl", build = "b836ba6" }
-".ply"  = { handler = "ply", build = "b836ba6" }
-".3mf"  = { handler = "3mf", build = "b836ba6" }
-".off"  = { handler = "off", build = "b836ba6" }
-".dae"  = { handler = "dae", build = "b836ba6" }
-".x3d"  = { handler = "x3d", build = "b836ba6" }
-".fbx"  = { handler = "fbx", build = "b836ba6" }
-".usd"  = { handler = "usd", build = "b836ba6" }
-".usda" = { handler = "usd", build = "b836ba6" }
-".usdc" = { handler = "usd", build = "b836ba6" }
-".usdz" = { handler = "usd", build = "b836ba6" }
-".3ds"  = { handler = "3ds", build = "b836ba6" }
-".blend"  = { handler = "blend", build = "b836ba6" }
-".amf"  = { handler = "amf", build = "b836ba6" }
-".wrl"  = { handler = "vrml", build = "b836ba6" }
-".dxf"  = { handler = "dxf", build = "b836ba6" }
-".svg"  = { handler = "svg", build = "b836ba6" }
-".wav"  = { handler = "wav", build = "b836ba6" }
-".geojson" = { handler = "geojson", build = "b836ba6" }
-".png"  = { handler = "png", build = "b836ba6" }
-".jpg"  = { handler = "jpeg", build = "b836ba6" }
-".jpeg" = { handler = "jpeg", build = "b836ba6" }
-".gif"  = { handler = "gif", build = "b836ba6" }
-".toml" = { handler = "toml", build = "b836ba6" }
-".json" = { handler = "json", build = "b836ba6" }
-".figcraft" = { handler = "figcraft", build = "b836ba6" }
-".psd"  = { handler = "psd", build = "b836ba6" }
-".psb"  = { handler = "psd", build = "b836ba6" }
+".gltf" = { handler = "gltf-scene", build = "c5de69f" }
+".glb"  = { handler = "gltf-scene", build = "c5de69f" }
+".csv"  = { handler = "csv", build = "c5de69f" }
+".ipynb" = { handler = "ipynb", build = "c5de69f" }
+".obj"  = { handler = "obj", build = "c5de69f" }
+".stl"  = { handler = "stl", build = "c5de69f" }
+".ply"  = { handler = "ply", build = "c5de69f" }
+".3mf"  = { handler = "3mf", build = "c5de69f" }
+".off"  = { handler = "off", build = "c5de69f" }
+".dae"  = { handler = "dae", build = "c5de69f" }
+".x3d"  = { handler = "x3d", build = "c5de69f" }
+".fbx"  = { handler = "fbx", build = "c5de69f" }
+".usd"  = { handler = "usd", build = "c5de69f" }
+".usda" = { handler = "usd", build = "c5de69f" }
+".usdc" = { handler = "usd", build = "c5de69f" }
+".usdz" = { handler = "usd", build = "c5de69f" }
+".3ds"  = { handler = "3ds", build = "c5de69f" }
+".blend"  = { handler = "blend", build = "c5de69f" }
+".amf"  = { handler = "amf", build = "c5de69f" }
+".wrl"  = { handler = "vrml", build = "c5de69f" }
+".dxf"  = { handler = "dxf", build = "c5de69f" }
+".svg"  = { handler = "svg", build = "c5de69f" }
+".wav"  = { handler = "wav", build = "c5de69f" }
+".geojson" = { handler = "geojson", build = "c5de69f" }
+".png"  = { handler = "png", build = "c5de69f" }
+".jpg"  = { handler = "jpeg", build = "c5de69f" }
+".jpeg" = { handler = "jpeg", build = "c5de69f" }
+".gif"  = { handler = "gif", build = "c5de69f" }
+".toml" = { handler = "toml", build = "c5de69f" }
+".json" = { handler = "json", build = "c5de69f" }
+".figcraft" = { handler = "figcraft", build = "c5de69f" }
+".psd"  = { handler = "psd", build = "c5de69f" }
+".psb"  = { handler = "psd", build = "c5de69f" }
 
 # ── Assets ────────────────────────────────────────────────────────────────────
 # Full download URLs for handler binaries.
@@ -387,3 +387,34 @@ maintainer  = "ForgeHub Project"
 "json"       = "https://github.com/forgehubproject/fhr/releases/download/json-latest/renderer-json.js"
 "figcraft"   = "https://github.com/forgehubproject/fhr/releases/download/figcraft-latest/renderer-figcraft.js"
 "psd"        = "https://github.com/forgehubproject/fhr/releases/download/psd-latest/renderer-psd.js"
+
+# ── Limits ────────────────────────────────────────────────────────────────────
+# The largest file, per side, a host gives each handler (diff, merge, preview,
+# conversion), at the reference budget: what the glTF handler takes inside a
+# 5 s timeout, 32 MiB. A host scales every figure by its own budget (ForgeHub:
+# FORGEHUB_HANDLER_MAX_BYTES, so at 16 MiB each handler gets half). A handler
+# not listed gets the budget itself. forge's local `diff --web` has no limit.
+#
+# Measured through ForgeHub's runtime on worst-case pairs (a change in every
+# tenth record, every mesh moved): the largest round size whose slower of diff
+# and merge stays near 4 s with handler memory under ~512 MiB, at most 128 MiB.
+# Method and results: ForgeHub's scripts/handler-limits/ (#74). Not measured
+# yet, so at the default: 3ds, 3mf, amf, blend, dae, fbx, usd, vrml, x3d,
+# figcraft, psd.
+[limits]
+"png"        = { max-bytes = 134217728 }  # 128 MiB: 1.0 s, 261 MiB at 135 MiB
+"gif"        = { max-bytes = 134217728 }  # 128 MiB: 1.3 s, 336 MiB at 174 MiB
+"jpeg"       = { max-bytes = 134217728 }  # 128 MiB: 0.7 s, 248 MiB
+"wav"        = { max-bytes = 134217728 }  # 128 MiB: 1.0 s, 260 MiB
+"stl"        = { max-bytes = 67108864 }   # 64 MiB: 2.8 s, 319 MiB
+"gltf-scene" = { max-bytes = 33554432 }   # 32 MiB: diff 3.1 s, merge 4.1 s, 276 MiB
+"csv"        = { max-bytes = 16777216 }   # 16 MiB: 4.6 s, 378 MiB at 22 MiB
+"off"        = { max-bytes = 12582912 }   # 12 MiB: 4.1 s at 14.7 MiB
+"ply"        = { max-bytes = 8388608 }    # 8 MiB: 2.8 s at 7.3 MiB, 5.2 s at 14.7
+"ipynb"      = { max-bytes = 8388608 }    # 8 MiB: 3.5 s at 8.9 MiB
+"obj"        = { max-bytes = 6291456 }    # 6 MiB: 3.8 s, 264 MiB at 7.2 MiB
+"json"       = { max-bytes = 4194304 }    # 4 MiB: 4.0 s at 4.5 MiB
+"dxf"        = { max-bytes = 4194304 }    # 4 MiB: 3.3 s, 248 MiB at 4.6 MiB
+"geojson"    = { max-bytes = 2097152 }    # 2 MiB: 3.4 s at 2.3 MiB
+"toml"       = { max-bytes = 1048576 }    # 1 MiB: 2.8 s at 1.2 MiB
+"svg"        = { max-bytes = 1048576 }    # 1 MiB: 2.1 s at 1.1 MiB; 4 GiB of memory at 4.4 MiB
