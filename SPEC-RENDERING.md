@@ -360,8 +360,12 @@ Invariants:
 - **Honest costs.** The Tier-B option displays the download it implies
   ("Render in browser — downloads 2 × 84 MB"); it is hidden entirely when
   capability detection fails. Tier L is offered as **"Open in forge"** — a
-  copyable `forge diff --web <file> <base>..<head>` command (deep link
-  protocol optional, later).
+  copyable `forge diff --web <base>..<head> -- <file>` command (deep link
+  protocol optional, later). forge 1.2 and later also take `--embed <page>`:
+  the command the panel gives carries the ForgeHub page's address, and forge
+  shows the finished diff on that page (an iframe of forge's loopback page,
+  whose address rides in the URL fragment, so the server never sees forge's
+  one-time token — §6).
 - **Sticky preference.** The chosen mode persists per format (and optionally
   per repo/device); a global "prefer client-side rendering" lives in user
   settings. Toggle usage is itself a signal of where Tier S is too slow.
@@ -370,6 +374,14 @@ Invariants:
   diff viewing. Not in the first iteration.
 
 ## 6. Security model
+
+- **Tier L inline (forge --embed).** forge's loopback page answers only under
+  a one-time token path and only to its own loopback host name (DNS
+  rebinding refused); it frames for no one by default, and with `--embed` for
+  the named page's origin alone (`frame-ancestors`). ForgeHub frames it in a
+  sandboxed iframe (`allow-scripts`), so the two origins stay separate:
+  ForgeHub can neither read the model nor the diff, and forge's ready
+  message names ForgeHub's origin and no other.
 
 - Renderer bundles and WASM builds ride the **same trust chain as handler
   binaries** (already executed natively today): content-hash builds, hashes
