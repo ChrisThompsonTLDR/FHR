@@ -372,7 +372,11 @@ Invariants:
   link protocol optional, later). A renamed file is compared at its new
   path, where it reads as a new file. A file in a repository's first commit
   has no base revision to name, so it gets `forge show --web <sha> -- <file>`
-  instead.
+  instead. forge 1.2 and later also take `--embed <page>`: the command the
+  panel gives carries the ForgeHub page's address, and forge shows the
+  finished diff on that page (an iframe of forge's loopback page, whose
+  address rides in the URL fragment, so the server never sees forge's
+  one-time token — §6).
 - **Sticky preference.** The chosen mode persists per format (and optionally
   per repo/device); a global "prefer client-side rendering" lives in user
   settings. Toggle usage is itself a signal of where Tier S is too slow.
@@ -381,6 +385,14 @@ Invariants:
   diff viewing. Not in the first iteration.
 
 ## 6. Security model
+
+- **Tier L inline (forge --embed).** forge's loopback page answers only under
+  a one-time token path and only to its own loopback host name (DNS
+  rebinding refused); it frames for no one by default, and with `--embed` for
+  the named page's origin alone (`frame-ancestors`). ForgeHub frames it in a
+  sandboxed iframe (`allow-scripts`), so the two origins stay separate:
+  ForgeHub can neither read the model nor the diff, and forge's ready
+  message names ForgeHub's origin and no other.
 
 - Renderer bundles and WASM builds ride the **same trust chain as handler
   binaries** (already executed natively today): content-hash builds, hashes
